@@ -11,7 +11,9 @@ The original `wireless-paper` environment and V1.1 driver are kept separate and 
 
 ## Build on GitHub (no local computer required)
 
-1. Commit the V1.2 source changes and the workflow file in `.github/workflows/build-wireless-paper-v12.yml` to your fork's default branch.
+1a. Download Release File or
+
+1b. Commit the V1.2 source changes and the workflow file in `.github/workflows/build-wireless-paper-v12.yml` to your fork's default branch.
 2. Open the repository on GitHub.
 3. Select **Actions**.
 4. Select **Build Wireless Paper V1.2 Firmware**.
