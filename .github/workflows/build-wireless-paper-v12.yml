@@ -1,1 +1,49 @@
 
+name: Build Wireless Paper V1.2 Firmware
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths:
+      - 'src/**'
+      - 'include/**'
+      - 'lib/**'
+      - 'platformio.ini'
+      - '.github/workflows/build-wireless-paper-v12.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build V1.2 Firmware
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install PlatformIO
+        run: pip install platformio
+
+      - name: Build firmware
+        run: pio run -e wireless-paper-v12
+
+      - name: Upload firmware
+        uses: actions/upload-artifact@v4
+        with:
+          name: SparkMiner-Wireless-Paper-V1.2
+          path: |
+            firmware/**/*.bin
+            .pio/build/wireless-paper-v12/*.bin
+          if-no-files-found: error
+          retention-days: 14
