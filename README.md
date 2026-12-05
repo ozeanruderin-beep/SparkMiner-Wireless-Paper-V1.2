@@ -773,3 +773,7 @@ GPL v3 License - see [LICENSE](LICENSE) file for details.
 
 If you find a block, consider donating to support development:
 `bc1qkg83n8lek6cwk4mpad9hrvvun7q0u7nlafws9p`
+
+## Heltec Wireless Paper V1.2
+
+This fork includes a separate `wireless-paper-v12` PlatformIO environment for the E0213A367-BW display. The V1.1 target remains available as `wireless-paper`. See [BUILD_WIRELESS_PAPER_V1_2.md](BUILD_WIRELESS_PAPER_V1_2.md) for the GitHub Actions build instructions.
